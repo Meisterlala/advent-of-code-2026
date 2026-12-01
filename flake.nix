@@ -31,7 +31,9 @@
     devShells = nixpkgs.lib.mapAttrs (system: packages:
       let pkgs = nixpkgs.legacyPackages.${system}; in {
         default = pkgs.mkShellNoCC {
-          packages = [ packages.default pkgs.curl ];
+          packages = [ packages.default pkgs.curl pkgs.elan pkgs.python3 ];
+          # Bend 2.0.40's verifier requires this exact Lean release.
+          env.ELAN_TOOLCHAIN = "leanprover/lean4:v4.34.0";
         };
       }) bend.packages;
   };

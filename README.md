@@ -36,6 +36,8 @@ nix run                         # Run all solutions
 nix run . -- src/day_01.bend    # Run a single solution file
 ```
 
+While developing, run `nix develop --command ./scripts/watch-bend.py` to check all `.bend` files on save and verify them if the checks pass.
+
 #### Without Nix
 
 Install [Bend 2](https://github.com/bendlang/bend#get-started), then run the solution’s `.bend` file:
