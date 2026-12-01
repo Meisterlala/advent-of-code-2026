@@ -20,14 +20,22 @@ No solutions yet. I’ll add puzzle links, stars, and source files here as I go.
 
 ### How to run the code?
 
-Install [Bend 2](https://github.com/bendlang/bend#get-started) on Linux or macOS:
+See [where to get your puzzle input](inputs/README.md).
+
+#### With Nix (recommended)
+
+[Install Nix](https://nixos.org/download/) with flakes enabled, then run these commands from the repository root:
+
+```sh
+nix run                        # Run all solutions
+nix run . -- src/day_01.bend    # Run a single solution file
+```
+
+#### Without Nix
+
+Install [Bend 2](https://github.com/bendlang/bend#get-started), then run the solution’s `.bend` file:
 
 ```sh
 curl -fsSL https://bend-lang.com/install.sh | sh
-```
-
-Get your puzzle input from [Advent of Code 2026](https://adventofcode.com/2026). To run a solution, replace the path below with the path to its `.bend` file:
-
-```sh
-bend path/to/solution.bend
+bend src/day_01.bend
 ```
