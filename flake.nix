@@ -12,17 +12,15 @@
   outputs = { nixpkgs, bend, ... }: {
     apps = nixpkgs.lib.mapAttrs (system: packages:
       let
-        runner = nixpkgs.legacyPackages.${system}.writeShellApplication {
-          name = "aoc-2026";
-          runtimeInputs = [ packages.default ];
-          text = ''
-            if (( $# > 0 )); then
-              exec bend "$@"
-            fi
-
-            exec bend src/main.bend
-          '';
-        };
+        pkgs = nixpkgs.legacyPackages.${system};
+        runner = pkgs.runCommand "aoc-2026" {
+          nativeBuildInputs = [ pkgs.makeBinaryWrapper ];
+        } ''
+          mkdir -p "$out/bin"
+          makeWrapper ${packages.default}/bin/bend "$out/bin/aoc-2026" \
+            --add-flags src/main.bend \
+            --prefix PATH : ${nixpkgs.lib.makeBinPath [ packages.default pkgs.curl ]}
+        '';
       in {
         default = {
           type = "app";
@@ -30,10 +28,11 @@
         };
       }) bend.packages;
 
-    devShells = nixpkgs.lib.mapAttrs (system: packages: {
-      default = nixpkgs.legacyPackages.${system}.mkShellNoCC {
-        packages = [ packages.default ];
-      };
-    }) bend.packages;
+    devShells = nixpkgs.lib.mapAttrs (system: packages:
+      let pkgs = nixpkgs.legacyPackages.${system}; in {
+        default = pkgs.mkShellNoCC {
+          packages = [ packages.default pkgs.curl ];
+        };
+      }) bend.packages;
   };
 }
