@@ -1,6 +1,6 @@
 # Advent of Code 2026
 
-<img src="./.github/christmas_bend.png" alt="Bend logo wearing a Santa hat" align="right" height="170">
+<img src="./.github/christmas_bend.png" alt="Bend logo wearing a Santa hat" align="right" height="230">
 
 [![GitHub last commit (branch)](https://img.shields.io/github/last-commit/meisterlala/advent-of-code-2026/master)](https://github.com/Meisterlala/advent-of-code-2026/commits/master/)
 
