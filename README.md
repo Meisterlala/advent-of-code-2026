@@ -12,6 +12,9 @@
 
 [Bend 2](https://bend-lang.com/) is a pure functional language with Python-like syntax. It combines Lean-like formal proofs, C-like speed, and CUDA-like parallelism. You can write laws that specify how a program should behave and proofs that the compiler checks. Bend can also run independent work in parallel on CPUs and GPUs without you managing threads or locks.
 
+- [BendTT: An Affine Dependent Type Theory](https://raw.githubusercontent.com/bendlang/bend/main/paper/BendTT.pdf) — the type theory behind Bend’s proof checker.
+- [BendRT: A Parallel Runtime for CPUs and GPUs](https://raw.githubusercontent.com/bendlang/bend/main/paper/BendRT.pdf) — how Bend runs parallel programs.
+
 ## How did I solve the puzzles?
 
 I’m using [Bend 2](https://bend-lang.com/) to write my solutions.
