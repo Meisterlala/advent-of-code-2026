@@ -10,11 +10,11 @@
 
 ### What is Bend?
 
-Bend 2 is a functional programming language designed for parallel computing on CPUs and GPUs. You can express parallel work by splitting a problem into independent calls, without managing threads or locks yourself. Bend also lets you write laws about how your code should behave and proofs the checker can verify.
+[Bend 2](https://bend-lang.com/) is a pure functional language with Python-like syntax. It combines Lean-like formal proofs, C-like speed, and CUDA-like parallelism. You can write laws that specify how a program should behave and proofs that the compiler checks. Bend can also run independent work in parallel on CPUs and GPUs without you managing threads or locks.
 
 ## How did I solve the puzzles?
 
-I’m using [Bend 2](https://github.com/bendlang/bend) to write my solutions.
+I’m using [Bend 2](https://bend-lang.com/) to write my solutions.
 
 ## Progress
 
