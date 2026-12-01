@@ -21,7 +21,11 @@ I’m using [Bend 2](https://bend-lang.com/) to write my solutions.
 
 ## Progress
 
-No solutions yet. I’ll add puzzle links, stars, and source files here as I go.
+Benchmarked with Bend 2.0.40 on an AMD Ryzen 7 7700X and an NVIDIA GeForce RTX 2080 Ti (CUDA 13.5).
+
+| Day                                                       |     Stars     |          Code           | CPU (1 thread) | CPU (16 threads) |        GPU |
+| :-------------------------------------------------------- | :-----------: | :---------------------: | -------------: | ---------------: | ---------: |
+| [Day 01: Dusty Shed](https://adventofcode.com/2026/day/1) | :star: :star: | [Code](src/day_01.bend) |       9.980 ms |         8.769 ms | 106.700 ms |
 
 ### How to run the code?
 
@@ -45,4 +49,12 @@ Install [Bend 2](https://github.com/bendlang/bend#get-started), then run the sol
 ```sh
 curl -fsSL https://bend-lang.com/install.sh | sh
 bend src/day_01.bend
+```
+
+#### Benchmark a day
+
+With system Bend, Python 3, and a working GPU backend run outside the Nix shell:
+
+```sh
+./scripts/benchmark-day.py 1
 ```

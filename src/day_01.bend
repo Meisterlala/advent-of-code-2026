@@ -13,13 +13,17 @@ def read_input() -> IO(String):
     pair : File & Result<&1, &1, U32 & String, String> <- File.read(file, 16384)
     finish_read(pair)
 
+def bounded_id(+id: Nat) -> Maybe<&2, Nat>:
+  Bool.pick(Maybe<&2, Nat>, Nat.is_lt(id, 1024n), Some{id}, None{})
+
 def parse_lines(lines: List<&2, String>) -> Maybe<&2, List<&2, Nat>>:
   match lines:
     case Nil{}:
       Some{[]}
     case Con{line, rest}:
       do Maybe<&2, List<&2, Nat>>:
-        n : Nat <- Nat.read(line)
+        raw : Nat <- Nat.read(line)
+        n : Nat <- bounded_id(raw)
         ns : List<&2, Nat> <- parse_lines(rest)
         return n <> ns
 
@@ -28,29 +32,42 @@ def parse_input(text: String) -> Maybe<&2, List<&2, Nat>>:
 
 ### Solution
 type IdCount is Data:
-  Count{+id: Nat, +count: Nat}
+  Count{id: Nat, count: U32}
 
-def tally_one(+id: Nat, counts: List<&2, IdCount>) -> List<&2, IdCount>:
-  match counts:
-    case Nil{}:
-      [Count{id, 1n}]
-    case Con{Count{+existing_id, +existing_count}, +rest}:
-      next = Bool.pick(Unit -> List<&2, IdCount>, Nat.is_eq(id, existing_id),
-        _ => Count{existing_id, Nat.add(existing_count, 1n)} <> rest,
-        _ => Count{existing_id, existing_count} <> tally_one(id, rest))
-      next(Unit{})
+def increment_bin(+index: U32, entry: Array<U32> & U32) -> Array<U32>:
+  (bins, count) = entry
+  bins[index] <- U32.add(count, 1)
 
-def tally_all(numbers: List<&2, Nat>, counts: List<&2, IdCount>) -> List<&2, IdCount>:
+# Parsing checks the range first: Bend array indexes wrap around.
+def fill_bins(numbers: List<&2, Nat>, bins: Array<U32>) -> Array<U32>:
   match numbers:
     case Nil{}:
-      counts
+      bins
     case Con{id, rest}:
-      tally_all(rest, tally_one(id, counts))
+      +index = U32.from_nat(id)
+      fill_bins(rest, increment_bin(index, bins[index]))
+
+def keep_bin(index: U32, +count: U32, +rows: List<&2, IdCount>) -> List<&2, IdCount>:
+  Bool.pick(List<&2, IdCount>, U32.is_zero(count), rows, Count{U32.to_nat(index), count} <> rows)
+
+def occupied_bins(left: Nat, +index: U32, entry: Array<U32> & U32, rows: List<&2, IdCount>) -> List<&2, IdCount>:
+  match left:
+    case 0n:
+      (_, count) = entry
+      keep_bin(index, count, rows)
+    case 1n+rest:
+      (bins, count) = entry
+      +previous = U32.sub(index, 1)
+      occupied_bins(rest, previous, bins[previous], keep_bin(index, count, rows))
+
+def histogram(numbers: List<&2, Nat>) -> List<&2, IdCount>:
+  bins = fill_bins(numbers, [0 : U32*1024n])
+  occupied_bins(1023n, 1023, bins[1023], [])
 
 def higher_count_first(a: IdCount, b: IdCount) -> Bool:
   Count{_, count_a} = a
   Count{_, count_b} = b
-  Nat.is_ge(count_a, count_b)
+  U32.is_ge(count_a, count_b)
 
 def lower_count_first(a: IdCount, b: IdCount) -> Bool:
   higher_count_first(b, a)
@@ -65,11 +82,63 @@ def take_three(sorted: List<&2, IdCount>) -> Maybe<&2, IdTriple>:
     case _:
       None{}
 
+# Maintain only the best three rows; no full sort is needed.
+def insert_ranked(~before: IdCount -> IdCount -> Bool, slots: Nat, +row: IdCount, ranked: List<&2, IdCount>) -> List<&2, IdCount>:
+  match slots ranked:
+    case 0n _:
+      []
+    case 1n+_ Nil{}:
+      [row]
+    case 1n++rest Count{+id, +count} <> +tail:
+      +head = {Count{id, count} : IdCount}
+      # Bins visit IDs in ascending order, so put existing ties first.
+      next = Bool.pick(Unit -> List<&2, IdCount>, before(head, row),
+        _ => head <> insert_ranked(~before, rest, row, tail),
+        _ => row <> List.take(&2, IdCount, head <> tail, rest))
+      next(Unit{})
+
+def rank_three(~before: IdCount -> IdCount -> Bool, counts: List<&2, IdCount>, best: List<&2, IdCount>) -> List<&2, IdCount>:
+  match counts:
+    case Nil{}:
+      best
+    case Con{row, rest}:
+      rank_three(~before, rest, insert_ranked(~before, 3n, row, best))
+
 def most_common(counts: List<&2, IdCount>) -> Maybe<&2, IdTriple>:
-  take_three(List.sort(~IdCount, ~higher_count_first, counts))
+  take_three(rank_three(~higher_count_first, counts, []))
 
 def least_common(counts: List<&2, IdCount>) -> Maybe<&2, IdTriple>:
-  take_three(List.sort(~IdCount, ~lower_count_first, counts))
+  take_three(rank_three(~lower_count_first, counts, []))
+
+type Ranks is Data:
+  Best{most: List<&2, IdCount>, least: List<&2, IdCount>}
+
+def merge_ranks(left: Ranks, right: Ranks) -> Ranks:
+  Best{lm, ll} = left
+  Best{rm, rl} = right
+  Best{rank_three(~higher_count_first, rm, lm), rank_three(~lower_count_first, rl, ll)}
+
+# Split by workload size, not a fixed number of tasks. For small leaves,
+# rank both parts locally; each merge only considers each child's best three.
+def rank_split(budget: Nat, size: Nat, +counts: List<&2, IdCount>) -> Ranks:
+  match budget size:
+    case 1n++next 32n+extra:
+      +size_here = {32n+extra : Nat}
+      +half = Nat.div(size_here, 2n)
+      left = List.take(&2, IdCount, counts, half)
+      right = List.drop(&2, IdCount, counts, half)
+      a b = rank_split(next, half, left) rank_split(next, Nat.sub(size_here, half), right)
+      merge_ranks(a, b)
+    case _ _:
+      Best{rank_three(~higher_count_first, counts, []), rank_three(~lower_count_first, counts, [])}
+
+def picked_ranks(ranks: Ranks) -> Maybe<&2, IdTriple> & Maybe<&2, IdTriple>:
+  Best{most, least} = ranks
+  (take_three(most), take_three(least))
+
+def rank_both(+counts: List<&2, IdCount>) -> Maybe<&2, IdTriple> & Maybe<&2, IdTriple>:
+  +size = List.length(&2, IdCount, counts)
+  picked_ranks(rank_split(size, size, counts))
 
 def id_product(picked: IdTriple) -> U32:
   Picked{a, b, c} = picked
@@ -125,11 +194,30 @@ def sample_numbers() -> List<&2, Nat>:
   [57n, 57n, 55n, 57n, 76n, 78n, 57n, 45n, 43n, 78n, 43n,
     76n, 43n, 78n, 57n, 45n, 57n, 76n, 43n, 43n, 76n]
 
+law sample_histogram:
+  {histogram(sample_numbers()) == [Count{43n, 5}, Count{45n, 2}, Count{55n, 1}, Count{57n, 6}, Count{76n, 4}, Count{78n, 3}] : List<&2, IdCount>}
+
+def sample_histogram():
+  {==}
+
+def tied_rows(left: Nat, +id: Nat) -> List<&2, IdCount>:
+  match left:
+    case 0n:
+      []
+    case 1n+rest:
+      Count{id, 1} <> tied_rows(rest, 1n+id)
+
+law rank_split_keeps_first_ties:
+  {rank_both(tied_rows(40n, 1n)) == (Some{Picked{1n, 2n, 3n}}, Some{Picked{1n, 2n, 3n}}) : Maybe<&2, IdTriple> & Maybe<&2, IdTriple>}
+
+def rank_split_keeps_first_ties():
+  {==}
+
 def sample_ids() -> IdTriple:
   Picked{57n, 43n, 76n}
 
 law sample_picks_expected_ids:
-  {most_common(tally_all(sample_numbers(), [])) == Some{sample_ids()} : Maybe<&2, IdTriple>}
+  {most_common(histogram(sample_numbers())) == Some{sample_ids()} : Maybe<&2, IdTriple>}
 
 def sample_picks_expected_ids():
   {==}
@@ -158,6 +246,12 @@ law bad_input_is_rejected:
 def bad_input_is_rejected():
   {==}
 
+law out_of_range_id_is_rejected:
+  {parse_input("1024\n") == None{} : Maybe<&2, List<&2, Nat>>}
+
+def out_of_range_id_is_rejected():
+  {==}
+
 law sample_answer:
   {id_product(sample_ids()) == 186276 : U32}
 
@@ -168,7 +262,7 @@ def sample_least_ids() -> IdTriple:
   Picked{55n, 45n, 78n}
 
 law sample_picks_least_ids:
-  {least_common(tally_all(sample_numbers(), [])) == Some{sample_least_ids()} : Maybe<&2, IdTriple>}
+  {least_common(histogram(sample_numbers())) == Some{sample_least_ids()} : Maybe<&2, IdTriple>}
 
 def sample_picks_least_ids():
   {==}
@@ -190,32 +284,21 @@ def sample_part2_answer():
 def require_numbers(parsed: Maybe<&2, List<&2, Nat>>) -> IO(List<&2, Nat>):
   match parsed:
     case None{}:
-      IO.die(List<&2, Nat>, 1, "Invalid input: expected one numeric ID per line.")
+      IO.die(List<&2, Nat>, 1, "Invalid input: expected one ID from 0 to 1023 per line.")
     case Some{numbers}:
       IO.pure(List<&2, Nat>, numbers)
 
-def print_checked_answer(valid: Bool, picked: IdTriple) -> IO(Unit):
-  match valid:
-    case True{}:
-      IO.print(U32.show(id_product(picked)))
-    case False{}:
-      IO.die(Unit, 1, "The selected IDs failed the frequency check.")
-
-def check_and_print(least: Bool, numbers: List<&2, Nat>, result: Maybe<&2, IdTriple>) -> IO(Unit):
-  match result:
-    case None{}:
+def print_answers(results: Maybe<&2, IdTriple> & Maybe<&2, IdTriple>) -> IO(Unit):
+  match results:
+    case (Some{most}, Some{least}):
+      do IO<Unit>:
+        IO.print(U32.show(id_product(most)))
+        IO.print(U32.show(id_product(least)))
+    case _:
       IO.die(Unit, 1, "Expected at least three distinct IDs.")
-    case Some{+picked}:
-      print_checked_answer(three_common_spec(least, numbers, picked), picked)
-
-def print_answers(+numbers: List<&2, Nat>) -> IO(Unit):
-  +counts = tally_all(numbers, [])
-  do IO<Unit>:
-    check_and_print(False{}, numbers, most_common(counts))
-    check_and_print(True{}, numbers, least_common(counts))
 
 def main() -> IO(Unit):
   do IO<Unit>:
     text : String <- read_input()
     numbers : List<&2, Nat> <- require_numbers(parse_input(text))
-    print_answers(numbers)
+    print_answers(rank_both!(histogram(numbers)))
