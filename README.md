@@ -22,10 +22,10 @@ I’m learning Lean 4 by solving Advent of Code puzzles. For each day, I start b
 
 ## Progress
 
-| Day                                                   | Stars | Solution                     | Tests                          |
-| ----------------------------------------------------- | :---: | ---------------------------- | ------------------------------ |
-| [01: Dusty Shed](https://adventofcode.com/2026/day/1) | ⭐⭐  | [Day01.lean](Aoc/Day01.lean) | [Day01.lean](Tests/Day01.lean) |
-| [02: Fulminating Farmland](https://adventofcode.com/2026/day/2) | ⭐⭐ | [Day02.lean](Aoc/Day02.lean) | [Day02.lean](Tests/Day02.lean) |
+| Day | Stars | Solutions |
+| --- | :---: | --- |
+| [01: Dusty Shed](https://adventofcode.com/2026/day/1) | ⭐⭐ | [Code](Aoc/Day01.lean) [Tests](Tests/Day01.lean) [Proof](Proofs/Day01.lean) |
+| [02: Fulminating Farmland](https://adventofcode.com/2026/day/2) | ⭐⭐ | [Code](Aoc/Day02.lean) [Tests](Tests/Day02.lean) [Proof](Proofs/Day02.lean) |
 
 ### How to run the code?
 
