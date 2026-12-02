@@ -1,6 +1,6 @@
 # Advent of Code 2026
+<img src="./.github/christmas_lean.png" alt="Lean logo with a Santa hat tilted over one corner" align="right" height="250">
 
-<img src="./.github/christmas_lean.png" alt="Lean logo with a Santa hat tilted over one corner" align="right" height="230">
 
 [![GitHub last commit (branch)](https://img.shields.io/github/last-commit/meisterlala/advent-of-code-2026/master)](https://github.com/Meisterlala/advent-of-code-2026/commits/master/)
 [![Example inputs](https://github.com/Meisterlala/advent-of-code-2026/actions/workflows/examples.yml/badge.svg?branch=master)](https://github.com/Meisterlala/advent-of-code-2026/actions/workflows/examples.yml)
