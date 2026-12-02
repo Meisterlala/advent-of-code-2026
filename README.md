@@ -1,6 +1,5 @@
 # Advent of Code 2026
 
-
 [![GitHub last commit (branch)](https://img.shields.io/github/last-commit/meisterlala/advent-of-code-2026/master)](https://github.com/Meisterlala/advent-of-code-2026/commits/master/)
 [![Example inputs](https://github.com/Meisterlala/advent-of-code-2026/actions/workflows/examples.yml/badge.svg?branch=master)](https://github.com/Meisterlala/advent-of-code-2026/actions/workflows/examples.yml)
 [![General-case proofs](https://github.com/Meisterlala/advent-of-code-2026/actions/workflows/proofs.yml/badge.svg?branch=master)](https://github.com/Meisterlala/advent-of-code-2026/actions/workflows/proofs.yml)
@@ -8,7 +7,6 @@
 <img src="./.github/christmas_lean.png" alt="Lean logo with a Santa hat tilted over one corner" align="right" height="210">
 
 ### What is Advent of Code? 🎄
-
 
 [Advent of Code](https://adventofcode.com/) is an Advent calendar of small programming puzzles for a variety of skill sets and skill levels that can be solved in any programming language you like. Each day there will be a new problem that is split into 2 parts. The second part is a more difficult variation of the first part. This repository contains my solutions to the Advent of Code 2026 puzzles.
 
@@ -22,10 +20,12 @@ I’m learning Lean 4 by solving Advent of Code puzzles. For each day, I start b
 
 ## Progress
 
-| Day | Stars | Solutions |
-| --- | :---: | --- |
-| [01: Dusty Shed](https://adventofcode.com/2026/day/1) | ⭐⭐ | [Code](Aoc/Day01.lean) [Tests](Tests/Day01.lean) [Proof](Proofs/Day01.lean) |
-| [02: Fulminating Farmland](https://adventofcode.com/2026/day/2) | ⭐⭐ | [Code](Aoc/Day02.lean) [Tests](Tests/Day02.lean) [Proof](Proofs/Day02.lean) |
+Here are the native benchmark results on my machine (AMD Ryzen 7 7700X). Each time is the median of 100 runs, including parsing and solving both parts but excluding file I/O.
+
+| Day                                                             | Stars | Solutions                                                                   |     Time |
+| --------------------------------------------------------------- | :---: | --------------------------------------------------------------------------- | -------: |
+| [01: Dusty Shed](https://adventofcode.com/2026/day/1)           | ⭐⭐  | [Code](Aoc/Day01.lean) [Tests](Tests/Day01.lean) [Proof](Proofs/Day01.lean) | 0.656 ms |
+| [02: Fulminating Farmland](https://adventofcode.com/2026/day/2) | ⭐⭐  | [Code](Aoc/Day02.lean) [Tests](Tests/Day02.lean) [Proof](Proofs/Day02.lean) | 6.269 ms |
 
 ### How to run the code?
 
