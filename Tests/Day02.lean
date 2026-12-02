@@ -27,13 +27,27 @@ open Aoc.Day02
   distances [Color.red, Color.orange, Color.blue, Color.blue, Color.violet, Color.blue] ==
     [1, 3, 6, 1, 5]
 
--- Example inputs
-#guard solvePart1 "obbvb" == 16
+#guard next_best_color Color.red [Color.orange, Color.blue, Color.blue, Color.violet, Color.blue] ==
+  some Color.violet
+#guard next_best_color Color.red [Color.orange, Color.red, Color.blue, Color.violet, Color.blue] ==
+  some Color.red
 
-#guard solvePart1 "roygbv" == 11
+-- Part 1 examples
+#guard (solve "obbvb").1 == 16
 
-#guard solvePart1 "vbgyor" == 30
+#guard (solve "roygbv").1 == 11
 
-#guard solvePart1 "vvvvvv" == 35
+#guard (solve "vbgyor").1 == 30
+
+#guard (solve "vvvvvv").1 == 35
+
+-- Part 2 examples
+#guard (solve "rybryb").2 == 32 -- Rearranges to rrbbyy.
+
+#guard (solve "vrvbvg").2 == 33 -- Rearranges to rvvvbg.
+
+#guard (solve "groovyyoyo").2 == 55
+
+#guard (solve "roygbvroygbvroygbv").2 == 103
 
 end Tests.Day02

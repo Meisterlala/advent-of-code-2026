@@ -38,6 +38,25 @@ def distances (colors : List Color) : List Nat :=
   let pairs := colors.zip second_element
   pairs.map (Function.uncurry distance)
 
+def next_best_color (current : Color) (colors : List Color) : Option Color :=
+  match colors with
+  | [] => none
+  | first :: rest =>
+    let best :=
+      rest.foldl
+        (fun best candidate =>
+          if distance current candidate > distance current best then candidate else best)
+        first
+    some best
+
+def rearrange (steps : Nat) (current : Color) (remaining : List Color) : List Color :=
+  match steps with
+  | 0 => []
+  | steps + 1 =>
+    match next_best_color current remaining with
+    | none => []
+    | some next => next :: rearrange steps next (remaining.erase next)
+
 def parse (input : String) : List Color :=
   input.toList.filterMap Color.fromChar
 
@@ -46,7 +65,13 @@ def solvePart1 (input : String) : Nat :=
   let dists := distances (Color.red :: colors)
   dists.sum
 
+def solvePart2 (input : String) : Nat :=
+  let colors := parse input
+  let rearranged := rearrange colors.length Color.red colors
+  let dists := distances (Color.red :: rearranged)
+  dists.sum
+
 def solve (input : String) : Nat × Nat :=
-  (solvePart1 input, 0) -- Part 2 is not implemented yet.
+  (solvePart1 input, solvePart2 input)
 
 end Aoc.Day02
