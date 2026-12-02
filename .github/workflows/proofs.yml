@@ -23,7 +23,7 @@ jobs:
     name: General-case proofs
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: cachix/install-nix-action@v30
       - name: Verify general-case proofs in Lean
         run: nix develop --command lake build Proofs
