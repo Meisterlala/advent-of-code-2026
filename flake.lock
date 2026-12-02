@@ -1,25 +1,5 @@
 {
   "nodes": {
-    "bend": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1795547179,
-        "narHash": "sha256-0rUtyj0eIeA1IeBKuVnZKqJTUFVtk1oMLdgD5EZZ8Fo=",
-        "owner": "bendlang",
-        "repo": "bend",
-        "rev": "6180be5b21c4af6895395b27ad3cde026909364e",
-        "type": "github"
-      },
-      "original": {
-        "owner": "bendlang",
-        "repo": "bend",
-        "type": "github"
-      }
-    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1795911899,
@@ -38,7 +18,6 @@
     },
     "root": {
       "inputs": {
-        "bend": "bend",
         "nixpkgs": "nixpkgs"
       }
     }

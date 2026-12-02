@@ -1,0 +1,19 @@
+name = "aoc2026"
+defaultTargets = ["aoc2026"]
+testDriver = "aocTests"
+
+[[lean_lib]]
+name = "Aoc"
+globs = ["Aoc.+"]
+
+[[lean_exe]]
+name = "aoc2026"
+root = "Main"
+
+[[lean_lib]]
+name = "Tests"
+globs = ["Tests.+"]
+
+[[lean_exe]]
+name = "aocTests"
+root = "Tests.Main"

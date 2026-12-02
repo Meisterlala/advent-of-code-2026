@@ -1,1 +1,4 @@
 .env
+/inputs/day[0-9][0-9]
+/.lake/
+/result
