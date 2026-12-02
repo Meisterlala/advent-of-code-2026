@@ -3,6 +3,8 @@
 <img src="./.github/christmas_lean.png" alt="Lean logo with a Santa hat tilted over one corner" align="right" height="230">
 
 [![GitHub last commit (branch)](https://img.shields.io/github/last-commit/meisterlala/advent-of-code-2026/master)](https://github.com/Meisterlala/advent-of-code-2026/commits/master/)
+[![Example inputs](https://github.com/Meisterlala/advent-of-code-2026/actions/workflows/examples.yml/badge.svg?branch=master)](https://github.com/Meisterlala/advent-of-code-2026/actions/workflows/examples.yml)
+[![General-case proofs](https://github.com/Meisterlala/advent-of-code-2026/actions/workflows/proofs.yml/badge.svg?branch=master)](https://github.com/Meisterlala/advent-of-code-2026/actions/workflows/proofs.yml)
 
 ### What is Advent of Code? 🎄
 
@@ -14,7 +16,7 @@
 
 ## How did I solve the puzzles?
 
-This year I’m using Advent of Code to learn Lean 4. I write each day’s solution in its own file, test it with the puzzle examples, and use Lean’s types and proofs where they help express how the solution should work.
+I’m learning Lean 4 by solving Advent of Code puzzles. For each day, I start by writing tests for the official examples, then implement the solver. I have AI write the general-case proof, and Lean checks that the proof establishes correctness for every valid input after parsing.
 
 ## Progress
 
@@ -29,14 +31,20 @@ Get your personal input from the [Advent of Code website](https://adventofcode.c
 With Nix flakes enabled, run from the repository root:
 
 ```sh
-nix run         # All implemented days
+nix run         # All days
 nix run . -- 1  # Day 1 only
 ```
 
-#### Run the tests
+#### Example inputs and general-case proofs
+
+CI reports two independent checks:
+
+- **Example inputs** ([`Tests/`](Tests/)): Run the provided example inputs and compare the results with the expected answers.
+- **General-case proofs** ([`Proofs/`](Proofs/)): Lean checks that each solver is correct for every valid input.
 
 ```sh
-nix develop --command lake test
+nix develop --command lake test          # Example inputs
+nix develop --command lake build Proofs  # General-case proofs
 ```
 
 #### Benchmark a day

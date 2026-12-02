@@ -16,7 +16,7 @@
             src = lib.fileset.toSource {
               root = ./.;
               fileset = lib.fileset.unions [
-                ./Aoc ./Main.lean ./Tests ./lakefile.toml ./lake-manifest.json
+                ./Aoc ./Main.lean ./Tests ./Proofs ./lakefile.toml ./lake-manifest.json
                 ./lean-toolchain
               ];
             };

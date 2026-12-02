@@ -1,0 +1,19 @@
+name: General-case proofs
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  proofs:
+    name: General-case proofs
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: cachix/install-nix-action@v30
+      - name: Verify general-case proofs in Lean
+        run: nix develop --command lake build Proofs

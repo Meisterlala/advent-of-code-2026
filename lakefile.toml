@@ -1,6 +1,6 @@
 name = "aoc2026"
-defaultTargets = ["aoc2026"]
-testDriver = "aocTests"
+defaultTargets = ["aoc2026", "Proofs"]
+testDriver = "Tests"
 
 [[lean_lib]]
 name = "Aoc"
@@ -11,9 +11,10 @@ name = "aoc2026"
 root = "Main"
 
 [[lean_lib]]
+name = "Proofs"
+globs = ["Proofs.+"]
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
 name = "Tests"
 globs = ["Tests.+"]
-
-[[lean_exe]]
-name = "aocTests"
-root = "Tests.Main"

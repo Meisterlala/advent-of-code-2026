@@ -20,15 +20,9 @@ private def solverFor (day : Nat) : IO Solver := do
   | some solve => return solve
   | none => throw <| IO.userError s!"Day {Input.dayDigits day} is not implemented."
 
-private def runSolver (day : Nat) (solve : Solver) (text : String) : IO (Nat × Nat) := do
-  match solve text with
-  | .ok answers => return answers
-  | .error msg => throw <| IO.userError s!"Day {Input.dayDigits day}: {msg}"
-
 private def runDay (day : Nat) (solve : Solver) : IO Unit := do
   let label := s!"Day {Input.dayDigits day}"
-  let text ← try Input.read day catch e => throw <| IO.userError s!"{label}: {e}"
-  let (part1, part2) ← runSolver day solve text
+  let (part1, part2) ← Input.run day solve
   IO.println s!"{label} | Part 1 | {part1}"
   IO.println s!"{label} | Part 2 | {part2}"
 
@@ -46,13 +40,13 @@ private def runAll : IO UInt32 := do
 @[noinline] private def timed (day : Nat) (solve : Solver) (text : String) :
     IO ((Nat × Nat) × Nat) := do
   let start ← IO.monoNanosNow
-  let answers ← runSolver day solve text
+  let answers ← Input.solveText day solve text
   let finish ← IO.monoNanosNow
   return (answers, finish - start)
 
 private def benchmark (day runs : Nat) : IO Unit := do
   let solve ← solverFor day
-  let text ← Input.read day (allowDownload := false)
+  let text ← Input.read day
   let (expected, _) ← timed day solve text -- Warm up before measuring.
   let mut samples := #[]
   for _ in [:runs] do
