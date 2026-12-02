@@ -1,12 +1,14 @@
 # Advent of Code 2026
-<img src="./.github/christmas_lean.png" alt="Lean logo with a Santa hat tilted over one corner" align="right" height="250">
 
 
 [![GitHub last commit (branch)](https://img.shields.io/github/last-commit/meisterlala/advent-of-code-2026/master)](https://github.com/Meisterlala/advent-of-code-2026/commits/master/)
 [![Example inputs](https://github.com/Meisterlala/advent-of-code-2026/actions/workflows/examples.yml/badge.svg?branch=master)](https://github.com/Meisterlala/advent-of-code-2026/actions/workflows/examples.yml)
 [![General-case proofs](https://github.com/Meisterlala/advent-of-code-2026/actions/workflows/proofs.yml/badge.svg?branch=master)](https://github.com/Meisterlala/advent-of-code-2026/actions/workflows/proofs.yml)
 
+<img src="./.github/christmas_lean.png" alt="Lean logo with a Santa hat tilted over one corner" align="right" height="210">
+
 ### What is Advent of Code? 🎄
+
 
 [Advent of Code](https://adventofcode.com/) is an Advent calendar of small programming puzzles for a variety of skill sets and skill levels that can be solved in any programming language you like. Each day there will be a new problem that is split into 2 parts. The second part is a more difficult variation of the first part. This repository contains my solutions to the Advent of Code 2026 puzzles.
 
