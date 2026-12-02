@@ -20,8 +20,6 @@ I’m learning Lean 4 by solving Advent of Code puzzles. For each day, I start b
 
 ## Progress
 
-Here are the native benchmark results on my machine (AMD Ryzen 7 7700X). Each time is the median of 100 runs, including parsing and solving both parts but excluding file I/O.
-
 | Day                                                             | Stars | Solutions                                                                   |     Time |
 | --------------------------------------------------------------- | :---: | --------------------------------------------------------------------------- | -------: |
 | [01: Dusty Shed](https://adventofcode.com/2026/day/1)           | ⭐⭐  | [Code](Aoc/Day01.lean) [Tests](Tests/Day01.lean) [Proof](Proofs/Day01.lean) | 0.656 ms |
@@ -50,7 +48,9 @@ nix develop --command lake test          # Example inputs
 nix develop --command lake build Proofs  # General-case proofs
 ```
 
-#### Benchmark a day
+#### Benchmarks
+
+The Benchmark results in the Table above are from my machine (AMD Ryzen 7 7700X). Each time is the median of 100 runs, including parsing and solving both parts but excluding file I/O.
 
 ```sh
 nix run . -- bench 1
