@@ -58,9 +58,12 @@ def product (p : Picks) : Nat :=
 def solveIds (ids : Array Id) : Option (Nat × Nat) :=
   (rank (histogram ids)).map fun (most, least) => (product most, product least)
 
-def solve (text : String) : Except String (Nat × Nat) := do
-  let ids ← parse text
-  let some answers := solveIds ids | throw "Expected at least three distinct IDs."
-  return answers
+def solve (text : String) : Nat × Nat :=
+  match parse text with
+  | .error message => panic! message
+  | .ok ids =>
+    match solveIds ids with
+    | some result => result
+    | none => panic! "Expected at least three distinct IDs."
 
 end Aoc.Day01

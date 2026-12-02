@@ -5,7 +5,7 @@ open System (FilePath)
 def dayDigits (day : Nat) : String :=
   if day < 10 then s!"0{day}" else toString day
 
-def path (day : Nat) : FilePath :=
+private def path (day : Nat) : FilePath :=
   "inputs" / s!"day{dayDigits day}"
 
 private def dotenvSession (text : String) : Option String :=
@@ -55,8 +55,10 @@ def read (day : Nat) : IO String := do
   try
     return ← IO.FS.readFile file
   catch
-  | .noFileOrDirectory .. => pure ()
-  | e => throw e
+  | .noFileOrDirectory .. =>
+    pure ()
+  | e =>
+    throw e
   let missing := s!"Missing {file}."
   let some cookie ←
     session | throw <| IO.userError s!"{missing} Save the input there or set AOC_SESSION."
@@ -66,19 +68,5 @@ def read (day : Nat) : IO String := do
   IO.FS.createDirAll "inputs"
   IO.FS.writeFile file text
   return text
-
-/-- Run a pure solver, reporting any failure with its day number. -/
-def solveText (day : Nat) (solve : String → Except String α) (text : String) : IO α :=
-  match solve text with
-  | .ok answer => pure answer
-  | .error msg => throw <| IO.userError s!"Day {dayDigits day}: {msg}"
-
-/-- Read and solve a day's input. -/
-def run (day : Nat) (solve : String → Except String α) : IO α := do
-  let text ← try
-    read day
-  catch e =>
-    throw <| IO.userError s!"Day {dayDigits day}: {e}"
-  solveText day solve text
 
 end Aoc.Input
