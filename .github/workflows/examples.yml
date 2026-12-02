@@ -3,7 +3,17 @@ name: Example inputs
 on:
   push:
     branches: [master]
+    paths: &example_paths
+      - 'Aoc/**'
+      - 'Tests/**'
+      - 'flake.nix'
+      - 'flake.lock'
+      - 'lakefile.toml'
+      - 'lake-manifest.json'
+      - 'lean-toolchain'
+      - '.github/workflows/examples.yml'
   pull_request:
+    paths: *example_paths
 
 permissions:
   contents: read

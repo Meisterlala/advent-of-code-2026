@@ -3,7 +3,17 @@ name: General-case proofs
 on:
   push:
     branches: [master]
+    paths: &proof_paths
+      - 'Aoc/**'
+      - 'Proofs/**'
+      - 'flake.nix'
+      - 'flake.lock'
+      - 'lakefile.toml'
+      - 'lake-manifest.json'
+      - 'lean-toolchain'
+      - '.github/workflows/proofs.yml'
   pull_request:
+    paths: *proof_paths
 
 permissions:
   contents: read
