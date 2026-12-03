@@ -1,5 +1,6 @@
 import Aoc.Day01
 import Aoc.Day02
+import Aoc.Day03
 import Aoc.Input
 
 namespace Aoc
@@ -7,9 +8,9 @@ namespace Aoc
 abbrev Solver :=
   String → Nat × Nat
 
-/-- Implemented days, in the order they run when no day is given. -/
+/-- Registered days, in the order they run when no day is given. -/
 private def solutions : List (Nat × Solver) :=
-  [(1, Day01.solve), (2, Day02.solve)]
+  [(1, Day01.solve), (2, Day02.solve), (3, Day03.solve)]
 
 private def dayNumber (arg : String) : IO Nat := do
   match arg.toNat? with
