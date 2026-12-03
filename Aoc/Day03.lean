@@ -22,7 +22,7 @@ def parse (input : String) : Grid :=
   assert! rectangular
   chars.map (fun row => (row.map Char.isTree).toArray)
 
-private def hasTree (grid : Grid) (row col : Nat) : Bool :=
+def hasTree (grid : Grid) (row col : Nat) : Bool :=
   (grid[row]?.bind (fun cells => cells[col]?)).getD false
 
 def isAxisAlignedSquare (grid : Grid) (row col side : Nat) : Bool :=
@@ -41,23 +41,27 @@ def axisAlignedSquares (grid : Grid) : List Square := Id.run do
             squares := { row, col, side } :: squares
   return squares.reverse
 
-private def hasTreeAt (grid : Grid) (row col : Int) : Bool :=
+def hasTreeAt (grid : Grid) (row col : Int) : Bool :=
   row >= 0 && col >= 0 && hasTree grid row.toNat col.toNat
 
 -- The first two corners are already known trees. Turn (dr, dc) into (dc, -dr).
-private def completesSquare (grid : Grid) (a b : Int × Int) : Bool :=
+def completesSquare (grid : Grid) (a b : Int × Int) : Bool :=
   let dr := b.1 - a.1
   let dc := b.2 - a.2
   hasTreeAt grid (a.1 + dc) (a.2 - dr) &&
     hasTreeAt grid (b.1 + dc) (b.2 - dr)
 
-def countAllSquares (grid : Grid) : Nat := Id.run do
+def treePositions (grid : Grid) : Array (Int × Int) := Id.run do
   let mut trees : Array (Int × Int) := #[]
   for r in [0:grid.size] do
     let row := grid[r]!
     for c in [0:row.size] do
       if row[c]! then
         trees := trees.push (Int.ofNat r, Int.ofNat c)
+  return trees
+
+def countAllSquares (grid : Grid) : Nat := Id.run do
+  let trees := treePositions grid
   let mut count := 0
   for a in trees do
     for b in trees do

@@ -24,7 +24,7 @@ I’m learning Lean 4 by solving Advent of Code puzzles. For each day, I start b
 | --------------------------------------------------------------- | :---: | --------------------------------------------------------------------------- | -------: |
 | [01: Dusty Shed](https://adventofcode.com/2026/day/1)           | ⭐⭐  | [Code](Aoc/Day01.lean) [Tests](Tests/Day01.lean) [Proof](Proofs/Day01.lean) | 0.656 ms |
 | [02: Fulminating Farmland](https://adventofcode.com/2026/day/2) | ⭐⭐  | [Code](Aoc/Day02.lean) [Tests](Tests/Day02.lean) [Proof](Proofs/Day02.lean) | 6.269 ms |
-| [03: Foggy Forest](https://adventofcode.com/2026/day/3)         | ⭐⭐  | [Code](Aoc/Day03.lean) [Tests](Tests/Day03.lean)                            | 8.205 ms |
+| [03: Foggy Forest](https://adventofcode.com/2026/day/3)         | ⭐⭐  | [Code](Aoc/Day03.lean) [Tests](Tests/Day03.lean) [Proof](Proofs/Day03.lean) | 8.205 ms |
 
 ### How to run the code?
 
